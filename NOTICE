@@ -1,0 +1,45 @@
+mtk-cmdq-root
+Copyright 2026 mtk-cmdq-root contributors
+
+This project is licensed under the Apache License, Version 2.0 (the "License").
+You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+
+===============================================================================
+Third-Party Notices and References（第三方参考与来源声明）
+===============================================================================
+
+本项目代码为独立编写的用户态程序，通过标准 Linux ioctl 系统调用接口与设备驱动通信。
+项目不分发、不内嵌任何 Linux 内核或 MediaTek 内核驱动源文件。以下公开资料仅作为接口事实
+（ioctl 编号、指令操作码数值、结构偏移）与技术背景参考：
+
+1. Linux Kernel / MediaTek CMDQ Driver（内核驱动接口事实参考）
+   - 内核源文件许可：GPL-2.0
+   - 参考来源：android.googlesource.com/kernel/mediatek/（公开分支）、公开 GitHub MT6771
+     内核仓库中的 drivers/misc/mediatek/cmdq/ 目录。
+   - 说明：本项目为独立用户态程序，通过标准 ioctl ABI 调用内核接口，不构成内核衍生作品。
+     若贡献者未来直接复制或改编内核源文件片段加入本项目，须单独标明来源并保留原许可声明。
+
+2. Quarkslab CVE-2020-0069 Public PoC
+   - License: Apache License 2.0
+   - Copyright 2020 M. Rossi Bellom / Quarkslab
+   - https://github.com/quarkslab/CVE-2020-0069_poc
+   - 参考内容：公开已知的 ioctl 编号与 DMA 写地址分配/读取接口设计。
+     若改编其代码片段，应保留对应 Apache-2.0 版权与许可声明（与项目许可证兼容）。
+
+3. modprobe_path 提权方法
+   - Linux 安全研究中公开流传的通用方法论概念；本项目相关实现代码均为独立编写。
+
+
+4. 自生成临时密钥与内嵌 Java 辅助类说明
+   - 源码中用于「方案一临时白名单」签名与公钥白盒加密的 RSA-1024 密钥对（g_N / g_D 等）是本项目自行生成的一对
+     临时密钥，专用于卸载瞬间生成自签名的临时允许卸载白名单，并非车厂密钥、商店密钥或任何第三方私钥。
+   - src/java/ 与 src/u_jar_blob.h 中的 Java 辅助类仅调用 Android 系统标准公开/隐藏 Binder 接口（android.os.ServiceManager、
+     IPackageManager、android.database.sqlite.SQLiteDatabase 等框架自带类），不含任何第三方商业库或闭源组件。
+   - Java 辅助类包名 `com.diplay.aid` 仅为作者自有标识，不代表与任何车机厂商存在授权关系。
+
+===============================================================================
+Trademarks（商标声明）
+===============================================================================
+Android 是 Google LLC 的商标；MediaTek、联发科是联发科技股份有限公司的商标；
+MT8666、MT6771 为相关厂商产品型号标识。本项目与上述厂商无隶属或官方授权关系，
+相关名称仅用于说明技术兼容对象。

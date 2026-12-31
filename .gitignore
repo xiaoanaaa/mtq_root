@@ -1,0 +1,35 @@
+# 构建产物（请用户自行构建；预编译二进制建议只放 GitHub Releases）
+# 构建产物与预编译文件一律放 GitHub Releases，不入源码库
+build/
+out/
+*.o
+*.elf
+*.apk
+mtk-cmdq-root
+
+# 日志（构建脚本若打印带密码的命令行，日志绝不可进库）
+*.log
+*.log.*
+
+# 密钥、证书、私钥、keystore（严禁入库）
+*.jks
+*.keystore
+*.pk8
+*.pem
+*.key
+*.b64
+signing/
+keys/
+secrets/
+
+# 环境变量与云服务配置
+.env
+.env.*
+.dev.vars
+wrangler.toml.local
+
+# 系统/编辑器缓存
+.DS_Store
+__pycache__/
+.vscode/
+.idea/
