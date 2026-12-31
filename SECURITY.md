@@ -13,13 +13,11 @@ CVE-2020-0069 以及针对加固版指令校验白名单的接口层研究。因
 3. **`modprobe_path` 恢复缺陷**：提权异常路径未能恢复原值，造成系统后续模块加载异常；
 4. **非预期内存破坏或资源泄漏**。
 
-## 如何报告
+## 如何联系作者
 
-- 推荐通过 GitHub **Security Advisories（私密安全公告）** 提交：
-  仓库主页 → **Security** 标签 → **Report a vulnerability**。
-  （仓库所有者请在 Settings → Security → Advanced Security 中开启 Private vulnerability reporting。）
-- 报告中请注明：测试机型/SoC、内核版本（`uname -r`）、commit 版本、复现步骤与期望的安全行为。
-- 在补丁发布前请勿公开披露未修复的安全缺陷细节。
+- 通过仓库的 **GitHub Issues** 联系作者：仓库主页 → **Issues** → **New issue**。
+- 报告中请注明：测试平台/SoC、内核版本（`uname -r`）、commit 版本、现象描述与期望的安全行为。
+- **请勿在公开 Issue 中粘贴可被直接利用的攻击代码、完整越权利用脚本，或他人设备的非公开信息**；如不便公开细节，只需简要说明问题类型，由作者跟进。
 
 ## 支持版本
 
